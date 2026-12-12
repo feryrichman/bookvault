@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Buku - BookVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+    <div class="container">
+        <header>
+            <div>
+                <h2 style="margin: 0;">BookVault</h2>
+                <small id="user-greeting">Memuat Profil...</small>
+            </div>
+            <button class="btn-logout" id="logout-btn">Logout</button>
+        </header>
+
+        <div id="status-msg"></div>
+
+        <form id="book-form" class="form-grid">
+            <input type="hidden" id="book-id">
+            <input type="text" id="title" placeholder="Judul Buku" required>
+            <input type="text" id="author" placeholder="Penulis" required>
+            <input type="number" id="year" placeholder="Tahun">
+            <select id="status">
+                <option value="Belum Dibaca">Belum Dibaca</option>
+                <option value="Sedang Dibaca">Sedang Dibaca</option>
+                <option value="Selesai">Selesai</option>
+            </select>
+            <div style="display: flex; gap: 0.3rem;">
+                <button type="submit" class="btn-primary" id="save-btn">Tambah</button>
+                <button type="button" class="btn-cancel" id="cancel-btn">Batal</button>
+            </div>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Judul Buku</th>
+                    <th>Penulis</th>
+                    <th>Tahun</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="books-tbody">
+                <tr><td colspan="6" style="text-align: center;">Memuat data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

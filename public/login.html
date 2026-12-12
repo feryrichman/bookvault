@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BookVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <div class="card">
+        <h2 id="form-title">Login BookVault</h2>
+        <div id="alert-box" class="alert"></div>
+
+        <form id="auth-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="password">Password (min. 6 karakter)</label>
+                <input type="password" id="password" required autocomplete="current-password">
+            </div>
+            <button type="submit" id="submit-btn" class="btn-primary btn-full">Login</button> 
+        </form>
+
+        <div class="toggle">
+            <span id="toggle-text">Belum punya akun ?</span>
+            <a id="toggle-link">Daftar disini</a>
+        </div>
+    </div>
+    
+    <script>
+        let isLoginMode = true;
+        const form = document.getElementById('auth-form');
+        const formTitle = document.getElementById('form-title');
+        const submitBtn = document.getElementById('submit-btn');
+        const toggleText = document.getElementById('toggle-text');
+        const toggleLink = document.getElementById('toggle-link');
+        const alertBox = document.getElementById('alert-box');
+
+        function showAlert(message, type) {
+            alertBox.textContent = message;
+            alertBox.className = `alert ${type}`;
+        }
+
+        toggleLink.addEventListener('click', () => {
+            isLoginMode = !isLoginMode;
+            alertBox.className = 'alert';
+            formTitle.textContent = isLoginMode ? 'Login BookVault' : 'Register BookVault'
+            submitBtn.textContent = isLoginMode ? 'Login' : 'Daftar';
+            toggleLink.textContent = isLoginMode ? 'Daftar disini' : 'Login disini';
+            toggleText.textContent = isLoginMode ? 'Belum punya akun ?' : 'Sudah punya akun ?';
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const action = isLoginMode ? 'login' : 'register';
+
+            try {
+                const res = await fetch(`../api/auth.php?action=${action}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json'},
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data  = await res.json();
+
+                if (!res.ok) {
+                    showAlert(`[HTTP ${res.status}] ${data.message}`, 'error');
+                    return;
+                }
+
+                if (isLoginMode) {
+                    window.location.href = 'index.html';
+                } else {
+                    showAlert(`[HTTP ${res.status}] ${data.message}`, 'success');
+                    toggleLink.click();
+                    form.reset();
+                }
+                
+            } catch (err) {
+                showAlert('Gagal terhubung ke server.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>
